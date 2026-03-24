@@ -1,0 +1,51 @@
+# Mediverse - .gitignore
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Virtual Environments
+venv/
+.venv/
+env/
+bin/
+lib/
+share/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database
+*.db
+!example.db
+
+# Project Specific
+mediverse-Docker/backend/uploads/*
+!mediverse-Docker/backend/uploads/.gitkeep
+mediverse-Docker/backend/whisper-models/*
+!mediverse-Docker/backend/whisper-models/.gitkeep
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

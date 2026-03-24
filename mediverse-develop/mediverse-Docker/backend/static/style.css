@@ -1,0 +1,404 @@
+/* Base Styles */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(120deg, #f4fdf2, #92dd76, #6ac558); /* Gradient colors */
+    background-size: 200% 200%; /* Double the size for smoother animation */
+    animation: moveBackground 15s linear infinite; /* Animation properties */
+    color: #333;
+}
+
+/* Animation Keyframes */
+@keyframes moveBackground {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap');
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #0f8613;
+    background-color: #e9f5eb;
+    border-radius: 10px;
+    padding: 10px 20px;
+    display: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    font-size: 2.5em;
+    text-align: center;
+}
+
+
+
+/* Form Container Styles */
+#AudioToSoap, #TextToSoap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding-left: 100px;
+    min-height: 100vh;
+    text-align: left;
+}
+
+/* Tab Styles */
+.tab {
+    overflow: hidden;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.tab button {
+    background-color: inherit;
+    float: left;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    transition: 0.3s;
+    font-size: 16px;
+    border-radius: 10px 10px 0 0;
+}
+
+.tab button:hover {
+    background-color: #c5eec2;
+}
+
+.tab button.active {
+    background-color: #4CAF50;
+    color: white;
+    font-weight: bold;
+}
+
+.tabcontent {
+    display: none;
+}
+
+/* Textarea Styles */
+textarea {
+    width: 90%;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 14px;
+    background-color: #e9f5eb;
+    border: 1px solid #c2e9ba;
+    border-radius: 8px;
+    box-shadow: 0 6px 6px rgba(0, 0, 0, 0.1);
+    resize: vertical;  /* Allow vertical resizing */
+    min-height: 80px;   /* Ensure there's a minimum height */
+    height: 150px;      /* Set a fixed height for the textarea */
+    overflow-y: auto;   /* Enable vertical scrolling when content overflows */
+    overflow-x: hidden; /* Prevent horizontal scrolling */
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    border-radius: 8px;
+}
+
+/* Styled Div to look like a Textarea */
+.formatted-output {
+    width: 90%;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 14px;
+    background-color: #e9f5eb;
+    border: 1px solid #c2e9ba;
+    border-radius: 8px;
+    box-shadow: 0 6px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Focus state for the div (when it's interacted with) */
+.formatted-output:focus {
+    outline: none;
+    border-radius: 8px;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+    background-color: #e0f7fa; /* Light background when focused */
+}
+
+
+
+/* Button Styles */
+button[type="button"], label[for="fileInput"] {
+    display: inline-block;
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 24px;
+    font-size: 15px;
+    font-weight: bold;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    text-align: center;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    margin-top: 20px;
+}
+
+button[type="button"]:hover, label[for="fileInput"]:hover {
+    transform: scale(1.05);
+    background-color: #45A049;
+}
+
+#fileInput {
+    display: none;
+}
+
+/* Loading Spinner */
+.loading-spinner {
+    display: none;
+    width: 50px;
+    height: 50px;
+    margin: 20px auto;
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #4CAF50;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Dropdown Styles */
+#templateSelect {
+    appearance: none;
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 300px;
+    box-shadow: 0 4px 8px rgba(207, 91, 91, 0.1);
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+#templateSelect:hover {
+    background-color: #45A049;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+#templateSelect:focus {
+    border-color: #4CAF50;
+    box-shadow: 0 0 5px rgba(121, 211, 151, 0.5);
+}
+
+#templateSelect option {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px;
+    border-radius: 25px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#templateSelect option:hover {
+    background-color: #45A049;
+    color: white;
+}
+
+/* Media Queries */
+@media (max-width: 600px) {
+    #templateSelect {
+        font-size: 14px;
+        padding: 8px;
+    }
+}
+
+/* Template Container */
+.template-container {
+    display: block;
+    height: auto;
+    opacity: 1;
+    transition: opacity 0.5s ease, height 0.5s ease;
+    margin-bottom: 20px;
+    padding-left: 300px;
+}
+
+.template-container.show {
+    opacity: 1;
+    height: auto;
+    transition: opacity 0.5s ease, height 0.5s ease;
+}
+
+/* Style for the template trigger */
+.rounded-select {
+    width: 90%;
+    padding: 10px;
+    border-radius: 25px;
+    border: 0px solid #ccc;
+    font-size: 16px;
+    text-align: center;
+    background: #4CAF50;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+    color: white;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.rounded-select:hover {
+    transform: scale(1.05);
+    background-color: #45A049;
+}
+
+.rounded-select:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* Hidden options container */
+.template-options {
+    transform: scale(1.05);
+    margin-top: 10px;
+    border-radius: 8px;
+    background: #4CAF50;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    display: none; /* Initially hidden */
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1;
+    position: relative;
+    color: white;
+}
+
+.template-option {
+    width: 90%;
+    padding: 10px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    text-align: center;
+    background: #4CAF50;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+    color: white;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.template-option:hover {
+    transform: scale(1.05);
+    background-color: #45A049;
+}
+
+.hidden {
+    display: none;
+}
+
+.template-optionText {
+    width: 90%;
+    padding: 10px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    text-align: center;
+    background: #4CAF50;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    z-index: 1;
+    color: white;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.template-optionText:hover {
+    transform: scale(1.05);
+    background-color: #45A049;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Animated Song Icon */
+.song-icon {
+    position: absolute;
+    top: 40%;
+    right: 80px;
+    transform: translateY(-50%);
+    background-color: #4CAF50;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 rgba(235, 11, 145, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(211, 12, 168, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 0 rgba(243, 2, 211, 0.7);
+    }
+}
+
+.song-icon img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    user-select: none;
+}
+
+/* Output Container */
+#generatedTemplateText, .output-container {
+    white-space: pre-wrap;
+    font-family: monospace;
+    font-size: 16px;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+/* Similar textarea-like styles for div */
+.textarea-like {
+    display: block;
+    width: 90%;
+    height: 150px;
+    margin-bottom: 10px;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    overflow-y: auto;
+    resize: vertical;
+}
+
+/* Style for formatted output */
+.formatted-output {
+    font-family: Arial, sans-serif;
+    padding: 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    white-space: pre-line; /* Preserve line breaks */
+}

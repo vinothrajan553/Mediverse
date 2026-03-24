@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAP Note Generator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div>
+        <h1>SOAP Note Generator</h1>
+    </div>
+    
+
+    <!-- Tab Navigation -->
+    <div class="tab">
+        <button class="tablinks active" onclick="openTab(event, 'AudioToSoap')">Audio to SOAP</button>
+        <button class="tablinks" onclick="openTab(event, 'TextToSoap')">Text to SOAP</button>
+    </div>
+
+   
+
+    <div id="AudioToSoap" class="tabcontent" style="display: block;">
+        <h3>Step 1: Record or Upload Files</h3>
+            <!-- Animated Song Icon -->
+            <div class="song-icon">
+                <img src="https://img.icons8.com/color/48/000000/music.png" alt="Song Icon">
+            </div>
+    
+        <form id="audioForm" enctype="multipart/form-data" onsubmit="submitAudioForm(event)">
+            <!-- Upload MP4 File -->
+            <label for="fileInput">Upload MP4 File</label>
+            <input type="file" id="fileInput" name="fileInput" required>
+            <div id="uploadMessage"></div>
+            
+            <div id = "h3-tag"><h3>Step 2: Choose Template</h3></div>
+            
+    
+            <!-- Template Dropdown 
+            <label for="templateSelect">Choose a Template:</label> -->
+
+                <!-- Trigger to show template options -->
+                <div id="templateTrigger" class="rounded-select">
+                    Select a Template
+                </div>
+             <!--<div id="templateContainer" class="template-container">
+                <select id="templateSelect" name="templateSelect" class="rounded-select">
+                    <option value="none">Select a Template</option>
+                    <option value="template1">Create hospital follow-up template for consultation using SOAP format...</option>
+                    <option value="template2">Create workflow template for physician first consult: Format...</option>
+                    <option value="template3">Generate SOAP note, include subjective...</option>
+                    <option value="template4">Generate SOAP note, include subjective, objective...</option>
+                    <option value="template5">Generate an orthopedic history and physical examination note...</option>
+                </select>
+            </div> -->
+
+            <!-- Template Options -->
+            <div id="templateOptions" class="hidden">
+                <!-- <div class="template-option" data-template="template1">Create hospital follow-up template for consultation using SOAP format...</div> -->
+                <!-- <div class="template-option" data-template="template2">Create workflow template for physician first consult...</div> -->
+                <!-- <div class="template-option" data-template="template3">Under Subjective include: Main complaint, Past Medical...</div> -->
+                <!-- <div class="template-option" data-template="template4">Create workflow template for physician follow-up consult: Format should be...</div> -->
+                <!-- <div class="template-option" data-template="template5">Generate an orthopedic history and physical examination note...</div> -->
+            </div>
+            <!-- Template Options (Will be dynamically populated) -->
+            <!-- <div id="templateOptions" class="hidden"></div> -->
+
+    
+            <h3>Or Enter Your Own Template</h3>
+            
+            <!-- Custom Template Prompt -->
+            <label for="promptInput"></label>
+            <textarea id="promptInput" name="promptInput" placeholder="Enter a detailed prompt..." rows="6" oninput="autoResize(this)"></textarea>
+    
+            <!-- Submit Button -->
+            <button type="button" onclick="submitAudioForm()">Submit</button>
+            <div id="loadingAudio" class="loading-spinner"></div>
+        </form>
+    
+        <div id="audioResults" style="display: none;">
+            <h3>SOAP Note</h3>
+            <!-- <textarea id="soapNoteTextAudio" readonly oninput="autoResize(this)"></textarea> -->
+            <div id="soapNoteTextAudio" class="formatted-output" contenteditable="true"></div>
+
+            <h3>Template result: </h3>
+            <!-- <textarea id="generatedTemplateTextAudio" readonly oninput="autoResize(this)"></textarea> -->
+            <div id="generatedTemplateTextAudio" class="formatted-output" contenteditable="true"></div>
+            <h3>JSON Output</h3>
+            <textarea id="jsonOutputTextAudio" readonly oninput="autoResize(this)"></textarea>
+        </div>
+    </div>
+
+    <!-- Text to SOAP Tab Content -->
+    <div id="TextToSoap" class="tabcontent" style="display:none;">
+        <h3>Step 1: Enter Text</h3>
+        <form id="textForm" onsubmit="return false;">
+            <textarea id="textInput" name="textInput" placeholder="Enter medical notes..." rows="6" ></textarea> <!-- oninput="autoResize(this)"-->
+
+            <div id = "h3-tag"><h3>Step 2: Choose Template</h3></div>
+
+            <div id="templateTriggerText" class="rounded-select">
+                Select a Template
+            </div>
+
+            <!-- Template Options -->
+            <div id="templateOptionsText" class="hidden">
+                <!-- <div class="template-optionText" data-template="template1">Create hospital follow-up template for consultation using SOAP format...</div>
+                <div class="template-optionText" data-template="template2">Create workflow template for physician first consult...</div>
+                <div class="template-optionText" data-template="template3">Under Subjective include: Main complaint, Past Medical...</div>
+                <div class="template-optionText" data-template="template4">Create workflow template for physician follow-up consult: Format should be...</div>
+                <div class="template-optionText" data-template="template5">Generate an orthopedic history and physical examination note...</div> -->
+            </div>
+        
+        <h3>Or Enter Your Own Template</h3> 
+            <textarea id="promptInputText" name="promptInputText" placeholder="Enter a detailed prompt..." rows="6" oninput="autoResize(this)"></textarea>
+        
+        
+            <button type="button" id="submitTextButton" onclick="submitTextForm()">Submit</button>
+            <div id="loadingText" class="loading-spinner"></div>
+        </form>
+        <div id="textResultsText"style="display:none;">
+            <h3>SOAP Note</h3>
+            <!-- <textarea id="soapNoteTextText" readonly></textarea> -->
+            <div id="soapNoteTextText" class="formatted-output" contenteditable="true"></div>
+            <!-- 🔴 Add Warning Message Here -->
+            <div id="warningMessage" class="alert alert-warning" style="display:none;"></div>
+
+            <h3>Template result:</h3>
+            <!-- <textarea id="generatedTemplateTextText" readonly></textarea> -->
+            <div id="generatedTemplateTextText" class="formatted-output" contenteditable="true"></div>
+            <h3>JSON Output</h3>
+            <textarea id="jsonOutputTextText" readonly oninput="autoResize(this)"></textarea>
+             <!-- Download Button -->
+            <button type="button" id="downloadPDF" onclick="downloadAsPDF()">Download as PDF</button>
+        </div>
+    </div>
+
+    <script src="/static/javascript.js"></script>
+    <!-- Include Showdown.js for Markdown rendering -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/showdown/2.1.0/showdown.min.js"></script> -->
+    <!-- Include jsPDF Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script> -->
+
+</body>
+</html>

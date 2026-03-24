@@ -1,0 +1,92 @@
+# ======================================
+# React App - .gitignore
+# ======================================
+
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+
+# Build output
+dist/
+build/
+
+# Production
+.env.production
+.env.local
+.env.development.local
+.env.test.local
+
+# Logs
+logs
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Editor directories and files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Cache and temp
+.cache/
+.tmp/
+temp/
+coverage/
+*.pid
+*.seed
+*.pid.lock
+
+# Test
+jest-test-results.json
+coverage-final.json
+cypress/videos/
+cypress/screenshots/
+
+# Misc
+*.tgz
+*.zip
+*.tar.gz
+*.env.backup
+*.local
+.env
+
+# TypeScript
+*.tsbuildinfo
+
+# Storybook build outputs
+storybook-static/
+out/
+
+# VSCode settings
+.vscode/settings.json
+
+# ESLint cache
+.eslintcache
+
+# Prettier cache
+.prettiercache
+
+# Optional IDE configs
+*.iml
+
+# Lock files (optional, comment out if needed)
+# yarn.lock
+# package-lock.json
+# pnpm-lock.yaml
+
